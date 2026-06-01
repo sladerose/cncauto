@@ -1,3 +1,5 @@
+import AnimateIn from "./AnimateIn";
+
 const highlights = [
   { title: "Accident Repairs", desc: "Full structural restoration" },
   { title: "Refinishing", desc: "Factory-quality paint finish" },
@@ -7,10 +9,13 @@ const highlights = [
 
 export default function About() {
   return (
-    <section id="about" className="py-24 bg-surface">
+    <section id="about" className="py-24 bg-surface relative overflow-hidden">
+      {/* Decorative circle */}
+      <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-accent/5 pointer-events-none" />
+
       <div className="max-w-6xl mx-auto px-6">
         <div className="grid md:grid-cols-2 gap-16 items-center">
-          <div>
+          <AnimateIn>
             <p className="text-accent text-xs font-semibold tracking-widest uppercase mb-4">
               Our Story
             </p>
@@ -42,18 +47,17 @@ export default function About() {
                 <p className="text-sm text-muted mt-1">Pricing Always</p>
               </div>
             </div>
-          </div>
+          </AnimateIn>
 
           <div className="grid grid-cols-2 gap-4">
-            {highlights.map((item) => (
-              <div
-                key={item.title}
-                className="bg-card border border-border rounded-2xl p-6 hover:border-accent/40 hover:shadow-sm transition-all"
-              >
-                <div className="w-2.5 h-2.5 rounded-full bg-accent mb-4" />
-                <h3 className="text-foreground font-semibold mb-1">{item.title}</h3>
-                <p className="text-muted text-sm">{item.desc}</p>
-              </div>
+            {highlights.map((item, i) => (
+              <AnimateIn key={item.title} delay={i * 100}>
+                <div className="bg-card border border-border rounded-2xl p-6 hover:border-accent/40 hover:-translate-y-1 hover:shadow-md transition-all h-full">
+                  <div className="w-2.5 h-2.5 rounded-full bg-accent mb-4" />
+                  <h3 className="text-foreground font-semibold mb-1">{item.title}</h3>
+                  <p className="text-muted text-sm">{item.desc}</p>
+                </div>
+              </AnimateIn>
             ))}
           </div>
         </div>
