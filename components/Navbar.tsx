@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 
 const links = [
   { href: "#about", label: "About" },
@@ -15,8 +16,15 @@ export default function Navbar() {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-        <a href="#home" className="text-base font-bold tracking-tight text-foreground">
-          CNC<span className="text-accent">&apos;s</span> Auto Restorations
+        <a href="#home" className="flex items-center">
+          <Image
+            src="/logo.svg"
+            alt="CnC's Auto Restoration"
+            width={224}
+            height={72}
+            className="h-14 w-auto"
+            priority
+          />
         </a>
 
         <div className="hidden md:flex items-center gap-8">
