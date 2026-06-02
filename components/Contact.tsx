@@ -3,26 +3,22 @@
 import { FormEvent, useState } from "react";
 
 export default function Contact() {
-  const [form, setForm] = useState({
-    name: "",
-    phone: "",
-    email: "",
-    message: "",
-  });
+  const [form, setForm] = useState({ name: "", phone: "", email: "", message: "" });
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
 
-  function handleChange(
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) {
+  function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   }
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const subject = encodeURIComponent(`Quote Request from ${form.name}`);
-    const body = encodeURIComponent(
-      `Name: ${form.name}\nPhone: ${form.phone}\nEmail: ${form.email}\n\nMessage:\n${form.message}`
-    );
-    window.location.href = `mailto:cxavier@polka.co.za?subject=${subject}&body=${body}`;
+    setStatus("sending");
+    const res = await fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(form),
+    });
+    setStatus(res.ok ? "success" : "error");
   }
 
   const inputClass =
@@ -163,12 +159,24 @@ export default function Contact() {
                 placeholder="e.g. 2019 Toyota Corolla, dent on the front left door..."
               />
             </div>
-            <button
-              type="submit"
-              className="w-full bg-accent hover:bg-accent-dark text-white font-semibold py-3.5 rounded-xl transition-colors"
-            >
-              Send Enquiry
-            </button>
+            {status === "success" ? (
+              <div className="w-full bg-green-50 border border-green-200 text-green-800 text-sm font-medium py-3.5 rounded-xl text-center">
+                Message sent. Carlos will be in touch shortly.
+              </div>
+            ) : (
+              <>
+                {status === "error" && (
+                  <p className="text-sm text-red-600">Something went wrong. Please try again or call us directly.</p>
+                )}
+                <button
+                  type="submit"
+                  disabled={status === "sending"}
+                  className="w-full bg-accent hover:bg-accent-dark disabled:opacity-60 text-white font-semibold py-3.5 rounded-xl transition-colors"
+                >
+                  {status === "sending" ? "Sending..." : "Send Enquiry"}
+                </button>
+              </>
+            )}
           </form>
         </div>
       </div>
