@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CNC's Auto Restorations
 
-## Getting Started
+Website for CNC's Auto Restorations, a panel beating and vehicle refinishing workshop based in Kingsburgh, South Africa.
 
-First, run the development server:
+Live: [cncauto.vercel.app](https://cncauto.vercel.app)
+
+## Stack
+
+- Next.js 16 (App Router)
+- React 19
+- TypeScript
+- Tailwind CSS v4
+- Resend (contact form email)
+- Vercel (hosting + analytics)
+
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Purpose |
+|---|---|
+| `RESEND_API_KEY` | Sends contact form submissions to Carlos |
 
-## Learn More
+Add to `.env.local` for local dev. Add to Vercel project settings for production.
 
-To learn more about Next.js, take a look at the following resources:
+## Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+app/
+  page.tsx          # Page composition
+  layout.tsx        # Metadata, fonts, analytics
+  globals.css       # Tailwind v4 config, theme tokens, animations
+  api/contact/      # Contact form POST handler (Resend)
+  sitemap.ts        # Auto-generated sitemap
+  robots.ts         # robots.txt
+  not-found.tsx     # 404 page
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+components/
+  Navbar.tsx        # Sticky nav, mobile hamburger
+  Hero.tsx          # Full-height hero with car SVG
+  About.tsx         # Family business story
+  Services.tsx      # Service cards
+  Gallery.tsx       # Before/after photos
+  QuoteStrip.tsx    # Red accent band
+  WhyUs.tsx         # 4 value pillars
+  Testimonials.tsx  # Customer reviews (replace placeholders with real ones)
+  Location.tsx      # Map embed + address + directions
+  Contact.tsx       # Form → Resend API
+  Footer.tsx        # Dark footer
+  WhatsAppButton.tsx # Floating WhatsApp CTA
+  AnimateIn.tsx     # Scroll-triggered fade-in wrapper
+```
 
-## Deploy on Vercel
+## Pending
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Verify a domain in Resend (e.g. `cncauto.co.za`) to send contact form emails from a branded address to `cxavier@polka.co.za`
+- Replace placeholder testimonials with real customer reviews
+- Confirm workshop hours in `Location.tsx`
