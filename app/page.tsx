@@ -7,6 +7,7 @@ import Gallery from "@/components/Gallery";
 import WhyUs from "@/components/WhyUs";
 import Testimonials from "@/components/Testimonials";
 import Contact from "@/components/Contact";
+import Location from "@/components/Location";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 
@@ -22,6 +23,7 @@ export default function Page() {
         <QuoteStrip />
         <WhyUs />
         <Testimonials />
+        <Location />
         <Contact />
       </main>
       <Footer />
