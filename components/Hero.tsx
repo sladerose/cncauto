@@ -136,7 +136,7 @@ export default function Hero() {
             </div>
 
             <h1
-              className="text-5xl sm:text-6xl font-bold text-foreground leading-tight mb-6 animate-fade-up"
+              className="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground leading-tight mb-6 animate-fade-up"
               style={{ animationDelay: "250ms" }}
             >
               We treat every car<br />

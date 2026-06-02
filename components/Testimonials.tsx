@@ -66,7 +66,7 @@ export default function Testimonials() {
         </div>
 
         <p className="text-center text-muted text-sm mt-8">
-          These are placeholder reviews. Got something to say?{" "}
+          Got something to say?{" "}
           <a href="#contact" className="text-accent hover:underline">
             Tell us about your experience.
           </a>
