@@ -1,7 +1,7 @@
 import AnimateIn from "./AnimateIn";
 
 const ADDRESS = "83 Longacres Dr, Doon Heights, Kingsburgh, 4126";
-const MAPS_LINK = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ADDRESS)}`;
+const MAPS_LINK = "https://maps.app.goo.gl/RnwTeiLZQ7ceUQBg7";
 const EMBED_SRC = `https://maps.google.com/maps?q=${encodeURIComponent(ADDRESS)}&output=embed`;
 
 export default function Location() {
